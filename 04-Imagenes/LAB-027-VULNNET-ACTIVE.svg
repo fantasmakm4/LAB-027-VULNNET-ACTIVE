@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1671" height="941" viewBox="0 0 1671 941" role="img" aria-labelledby="title desc">
+<title id="title">FANTASMA LAB-027 — VulnNet: Active</title>
+<desc id="desc">Portada de informe TryHackMe: VulnNet Active. Ilustración vectorial en rojo y negro, objetivo Windows Active Directory, hallazgos Redis y SMB, y cadena de acceso documentada.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08090d"/><stop offset=".55" stop-color="#111014"/><stop offset="1" stop-color="#08090b"/></linearGradient>
+  <radialGradient id="moon"><stop stop-color="#ff4a42" stop-opacity=".85"/><stop offset=".55" stop-color="#8f111b" stop-opacity=".75"/><stop offset="1" stop-color="#260b12" stop-opacity=".12"/></radialGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17181d" stop-opacity=".96"/><stop offset="1" stop-color="#101115" stop-opacity=".94"/></linearGradient>
+  <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#303039"/><stop offset=".48" stop-color="#121319"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+  <linearGradient id="cloak" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="#26262e"/><stop offset=".38" stop-color="#111217"/><stop offset="1" stop-color="#07080a"/></linearGradient>
+  <linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4ddd4"/><stop offset=".55" stop-color="#939198"/><stop offset="1" stop-color="#43444c"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8c1922"/><stop offset="1" stop-color="#160d14"/></linearGradient>
+  <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="1"/></pattern>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="art"><rect x="0" y="0" width="640" height="884"/></clipPath>
+</defs>
+<style>
+  text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#f4f1ef}
+  .muted{fill:#aaa8ad}.red{fill:#ff4b45}.caps{font-weight:700;letter-spacing:2px}.small{font-size:14px;letter-spacing:1.6px}
+  .card{fill:url(#panel);stroke:#38363b;stroke-width:1.4}.body{font-size:17px;fill:#ddd9d8}.tiny{font-size:14px;fill:#aaa7aa}
+  .rule{stroke:#ff514a;stroke-opacity:.8;stroke-width:2}
+</style>
+<rect width="1671" height="941" fill="url(#bg)"/>
+<rect width="1671" height="941" fill="url(#grid)"/>
+<rect x="0" y="0" width="640" height="884" fill="#08090c"/>
+<g clip-path="url(#art)">
+  <circle cx="292" cy="388" r="290" fill="url(#moon)"/>
+  <circle cx="292" cy="388" r="246" fill="none" stroke="#ff514a" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="292" cy="388" r="218" fill="none" stroke="#ff514a" stroke-opacity=".14" stroke-width="1"/>
+  <g fill="none" stroke="#f03a40" stroke-opacity=".46" stroke-width="2">
+    <path d="M8 215H146l45 44h102"/><path d="M16 300h82l47 47h70"/><path d="M23 493h93l39-38h44"/>
+    <path d="M404 226h121l34-34h79"/><path d="M455 304h73l47 46h72"/><path d="M490 442h69l43-43h54"/>
+    <path d="M38 616h102l36-36h64"/><path d="M444 518h92l40-39h77"/>
+  </g>
+  <g fill="#ff544c" filter="url(#glow)">
+    <circle cx="146" cy="215" r="4"/><circle cx="293" cy="259" r="4"/><circle cx="98" cy="300" r="4"/>
+    <circle cx="528" cy="304" r="4"/><circle cx="559" cy="442" r="4"/><circle cx="444" cy="518" r="4"/>
+  </g>
+  <g opacity=".5" stroke="#d7d4d7" stroke-width="2" fill="none">
+    <path d="M42 390V210h49v180M103 390V170h42v220M519 372V189h44v183M568 370V230h35v140"/>
+    <path d="M48 238h37M48 264h37M48 290h37M110 205h28M110 235h28M110 265h28M526 223h29M526 250h29M526 277h29M575 258h22M575 284h22"/>
+  </g>
+  <g opacity=".82" stroke="#ff3d42" stroke-width="3">
+    <path d="M53 244h25M53 296h25M115 216h18M115 274h18M532 241h18M532 301h18M580 270h12"/>
+  </g>
+  <!-- silhouette and cloak -->
+  <path d="M76 884c-30-137-17-254 31-339 34-60 91-99 159-107 93-11 184 35 218 116 38 90 45 212 36 330z" fill="url(#cloak)" stroke="#4b252a" stroke-width="3" filter="url(#shadow)"/>
+  <path d="M123 637c-52-43-70-111-53-177 14-57 52-105 105-143 54-39 121-47 178-13 51 30 74 85 69 143-4 51-29 92-66 127-43 40-96 73-151 95z" fill="url(#hood)" stroke="#8f3239" stroke-width="4"/>
+  <path d="M163 490c9-76 62-137 133-145 60-7 104 31 119 83 16 54-2 111-40 148-36 35-90 55-145 44-50-10-73-61-67-130z" fill="#090a0d" stroke="#25191d" stroke-width="4"/>
+  <!-- faceplate -->
+  <path d="M250 414c44-27 100-23 134 8 33 31 38 82 22 127-14 40-49 73-91 78-31 4-65-9-83-33-19-26-26-62-20-102 5-33 17-62 38-78z" fill="url(#mask)" stroke="#d04a4b" stroke-width="3"/>
+  <path d="M238 475c18-21 42-29 63-24l8 29c-19 14-42 17-68 9zM326 451c18-9 38-7 54 7l-6 28c-19 8-38 4-57-7z" fill="#111217"/>
+  <path d="M303 475l-12 57 29 8M275 559c22 17 51 19 75 4" fill="none" stroke="#393a40" stroke-width="8" stroke-linecap="round"/>
+  <path d="M270 584c28 15 65 15 94-2" fill="none" stroke="#f25b56" stroke-width="3" opacity=".8"/>
+  <!-- hood highlights -->
+  <path d="M91 566c8-92 49-173 116-221 34-25 73-37 113-33M111 611c35-13 63-33 85-59M421 404c19 39 22 83 9 123" fill="none" stroke="#a72d36" stroke-width="5" opacity=".7"/>
+  <path d="M101 727c96 29 202 27 301-9M103 783c113 25 218 24 318-6M130 660c44 69 82 132 101 224M381 647c-31 65-48 141-55 237" fill="none" stroke="#303039" stroke-width="5" opacity=".8"/>
+  <!-- laptop -->
+  <path d="M373 630l205-35 42 160-214 37z" fill="#101116" stroke="#8b353b" stroke-width="4"/>
+  <path d="M387 641l180-30 30 126-185 32z" fill="url(#screen)" stroke="#f04449" stroke-width="2"/>
+  <path d="M354 790l247-45 54 34-259 49z" fill="#24252c" stroke="#a33a41" stroke-width="3"/>
+  <path d="M385 791l200-35M400 805l199-34M423 814l198-35" stroke="#f05a54" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M412 671h112M420 691h91M426 710h116" stroke="#ff514a" stroke-opacity=".55" stroke-width="3"/>
+  <text x="50" y="850" font-size="12" class="caps" fill="#c6bdc0">RED / SMB / WINDOWS</text>
+  <rect x="0" y="0" width="640" height="884" fill="url(#fadeleft)"/>
+</g>
+<defs><linearGradient id="fadeleft" x1="0" y1="1" x2="1" y2=".2"><stop stop-color="#090a0d" stop-opacity=".08"/><stop offset="1" stop-color="#090a0d" stop-opacity=".7"/></linearGradient></defs>
+<path d="M640 0v884" stroke="#b52a31" stroke-opacity=".65" stroke-width="2"/>
+<!-- masthead -->
+<g>
+  <path d="M52 32h40l15 15-15 15H52z" fill="#e8393e"/><path d="M63 40h21l7 7-7 7H63z" fill="#121216"/>
+  <text x="122" y="52" font-size="27" class="caps">FANTASMA</text>
+  <text x="300" y="51" font-size="13" class="muted caps">PENTESTLAB-ES</text>
+  <text x="1618" y="48" text-anchor="end" class="small caps muted">TRYHACKME  /  INFORME DE LABORATORIO</text>
+  <path d="M52 73H1618" stroke="#393238" stroke-width="1"/>
+</g>
+<!-- title -->
+<text x="683" y="111" class="small caps red">LAB-027</text>
+<text x="683" y="160" font-size="45" font-weight="800" letter-spacing="1.2">VULNNET: ACTIVE</text>
+<text x="683" y="190" font-size="14" class="muted caps">WINDOWS  /  ACTIVE DIRECTORY  /  DIFICULTAD MEDIA</text>
+<path d="M683 205H1618" class="rule"/>
+<!-- top cards -->
+<g>
+  <rect x="683" y="225" width="454" height="130" rx="8" class="card"/>
+  <rect x="683" y="225" width="5" height="130" rx="2" fill="#ed3f43"/>
+  <circle cx="715" cy="252" r="13" fill="#602126"/><text x="715" y="257" text-anchor="middle" font-size="14" font-weight="800">01</text>
+  <text x="740" y="257" class="small caps red">OBJETIVO</text>
+  <text x="710" y="293" font-size="21" font-weight="700">user.txt  →  system.txt</text>
+  <text x="710" y="324" class="tiny">Completar la máquina Windows del laboratorio.</text>
+
+  <rect x="1151" y="225" width="467" height="130" rx="8" class="card"/>
+  <rect x="1151" y="225" width="5" height="130" rx="2" fill="#ed3f43"/>
+  <circle cx="1183" cy="252" r="13" fill="#602126"/><text x="1183" y="257" text-anchor="middle" font-size="14" font-weight="800">02</text>
+  <text x="1208" y="257" class="small caps red">ENTORNO</text>
+  <text x="1178" y="293" font-size="23" font-weight="700">10.67.147.147</text>
+  <text x="1178" y="318" class="tiny">IP final compartida · IP anteriores: .187.4 / .130.10</text>
+  <text x="1178" y="340" class="tiny">Servicios Windows y Active Directory</text>
+
+  <rect x="683" y="370" width="454" height="130" rx="8" class="card"/>
+  <rect x="683" y="370" width="5" height="130" rx="2" fill="#ed3f43"/>
+  <circle cx="715" cy="397" r="13" fill="#602126"/><text x="715" y="402" text-anchor="middle" font-size="14" font-weight="800">03</text>
+  <text x="740" y="402" class="small caps red">HALLAZGOS</text>
+  <text x="710" y="438" font-size="18" font-weight="700">Redis 2.8.2402  ·  TCP/6379</text>
+  <text x="710" y="464" class="tiny">Lua EVAL / dofile reveló el archivo de usuario.</text>
+  <text x="710" y="486" class="tiny">Enterprise-Share aceptó escritura con cuenta válida.</text>
+
+  <rect x="1151" y="370" width="467" height="130" rx="8" class="card"/>
+  <rect x="1151" y="370" width="5" height="130" rx="2" fill="#ed3f43"/>
+  <circle cx="1183" cy="397" r="13" fill="#602126"/><text x="1183" y="402" text-anchor="middle" font-size="14" font-weight="800">04</text>
+  <text x="1208" y="402" class="small caps red">RESULTADO</text>
+  <text x="1178" y="440" font-size="23" font-weight="800">MÁQUINA COMPLETADA</text>
+  <text x="1178" y="467" class="tiny">Según confirmación del alumno.</text>
+  <text x="1178" y="488" class="tiny">La salida final de system.txt no quedó transcrita.</text>
+</g>
+<!-- chain -->
+<rect x="683" y="515" width="935" height="113" rx="8" fill="#141317" stroke="#493137" stroke-width="1.5"/>
+<text x="705" y="541" class="small caps red">CADENA DE ACCESO</text>
+<g>
+  <circle cx="721" cy="580" r="17" fill="#a92631"/><text x="721" y="585" text-anchor="middle" font-size="14" font-weight="800">1</text>
+  <text x="750" y="576" font-size="16" font-weight="700">RECONOCER</text><text x="750" y="599" class="tiny">Redis / SMB</text>
+  <path d="M890 580h26" stroke="#f24a48" stroke-width="2"/><path d="M916 580l-8-5v10z" fill="#f24a48"/>
+  <circle cx="944" cy="580" r="17" fill="#a92631"/><text x="944" y="585" text-anchor="middle" font-size="14" font-weight="800">2</text>
+  <text x="973" y="576" font-size="16" font-weight="700">ENUMERAR</text><text x="973" y="599" class="tiny">Lua / user.txt</text>
+  <path d="M1102 580h26" stroke="#f24a48" stroke-width="2"/><path d="M1128 580l-8-5v10z" fill="#f24a48"/>
+  <circle cx="1156" cy="580" r="17" fill="#a92631"/><text x="1156" y="585" text-anchor="middle" font-size="14" font-weight="800">3</text>
+  <text x="1185" y="576" font-size="16" font-weight="700">ESCRIBIR</text><text x="1185" y="599" class="tiny">Enterprise-Share</text>
+  <path d="M1321 580h26" stroke="#f24a48" stroke-width="2"/><path d="M1347 580l-8-5v10z" fill="#f24a48"/>
+  <circle cx="1375" cy="580" r="17" fill="#a92631"/><text x="1375" y="585" text-anchor="middle" font-size="14" font-weight="800">4</text>
+  <text x="1404" y="576" font-size="16" font-weight="700">ESCALAR</text><text x="1404" y="599" class="tiny">PS1 + GodPotato</text>
+</g>
+<!-- lower cards -->
+<rect x="683" y="645" width="454" height="194" rx="8" class="card"/>
+<rect x="683" y="645" width="454" height="4" rx="2" fill="#ed3f43"/>
+<text x="706" y="678" class="small caps red">HERRAMIENTAS Y PRUEBAS</text>
+<text x="706" y="713" class="body">Nmap  ·  redis-cli  ·  smbclient</text>
+<text x="706" y="743" class="body">PING / EVAL  ·  ls / get / put</text>
+<text x="706" y="773" class="body">PurgeIrrelevantData_1826.ps1</text>
+<text x="706" y="803" class="body">GodPotato-NET4.exe</text>
+<text x="706" y="827" class="tiny">Las credenciales y flags se omiten en la copia pública.</text>
+
+<rect x="1151" y="645" width="467" height="194" rx="8" class="card"/>
+<rect x="1151" y="645" width="467" height="4" rx="2" fill="#ed3f43"/>
+<text x="1174" y="678" class="small caps red">APRENDIZAJE / DEFENSA</text>
+<text x="1174" y="713" class="body">Un recurso escribible puede poner en riesgo</text>
+<text x="1174" y="739" class="body">un script que ejecuta una tarea privilegiada.</text>
+<text x="1174" y="777" class="tiny">Restringir Redis y los permisos SMB. Proteger scripts,</text>
+<text x="1174" y="800" class="tiny">revisar SeImpersonatePrivilege y auditar cambios.</text>
+<text x="1174" y="827" class="tiny">Finalización indicada por el alumno; evidencia final no adjunta.</text>
+<!-- footer -->
+<rect x="0" y="884" width="1671" height="57" fill="#a91f2a"/>
+<path d="M0 884H1671" stroke="#ff6c63" stroke-width="2"/>
+<text x="52" y="919" class="small caps">FANTASMA  ·  PRÁCTICA AUTORIZADA  ·  TRYHACKME</text>
+<text x="1618" y="919" text-anchor="end" class="small caps">LAB-027  /  VULNNET: ACTIVE  /  10 DIC 2026</text>
+</svg>
