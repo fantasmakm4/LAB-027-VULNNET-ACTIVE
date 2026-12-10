@@ -1,6 +1,6 @@
 # TryHackMe VulnNet: Active | LAB-027 | FANTASMA eJPT
 
-![Portada FANTASMA — TryHackMe VulnNet: Active, LAB-027](04-Imagenes/LAB-027-VULNNET-ACTIVE.png)
+![Portada FANTASMA — TryHackMe VulnNet: Active, LAB-027](04-Imagenes/LAB-027-VULNNET-ACTIVE.svg)
 
 Informe y guía educativa del laboratorio Windows de TryHackMe. La ruta documentada parte de Redis, pasa por SMB y un script PowerShell modificable, y termina con GodPotato preparado para la etapa de SYSTEM. El alumno confirmó que completó la sala.
 
