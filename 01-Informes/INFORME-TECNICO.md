@@ -1,71 +1,106 @@
-# Protocolo Fantasma — LAB-027: VulnNet: Active
+# Informe técnico — LAB-027 VulnNet: Active
+
+## Alcance y estado
 
 **Plataforma:** TryHackMe  
-**Dificultad:** Media  
-**Sistema:** Windows / entorno de dominio  
-**IP final indicada:** `10.67.147.147`  
-**Fecha de cierre:** 10 de diciembre de 2026  
-**Estado:** Completada, según confirmación del alumno. Los valores de las flags no se incluyen en esta copia.
+**Sala:** VulnNet: Active  
+**IP final indicada:** 10.67.147.147  
+**IPs anteriores usadas en la misma sesión:** 10.66.187.4 y 10.66.130.10  
+**Sistema:** Windows / entorno Active Directory  
+**Estado:** completada según confirmación del alumno. La salida final de system.txt no quedó guardada en la conversación.
 
-## Objetivo
+El trabajo se limitó a la instancia temporal asignada por TryHackMe. Las direcciones cambiaron durante la sesión, así que cada hallazgo de red se asocia abajo con la IP a la que se observó. Se omiten la contraseña de la cuenta y los valores de las flags.
 
-Obtener las flags `user.txt` y `system.txt` en el laboratorio autorizado de TryHackMe.
+## Resumen ejecutivo
 
-## Resumen de la ruta
+El primer reconocimiento de 10.66.187.4 encontró servicios Windows y un Redis 2.8.2402 en el puerto 6379. La sesión Redis respondió PONG sin autenticación en las pruebas realizadas. Una expresión EVAL sencilla confirmó que Lua se ejecutaba. La función dofile abrió user.txt y trató su contenido como código Lua; el error de análisis reveló el texto hexadecimal que formaba la flag de usuario. La consulta de system.txt, en cambio, devolvió Permission denied. El sandbox estricto también impidió usar io.popen.
 
-La enumeración mostró una instancia Windows con SMB y Redis accesibles. Redis permitió leer `user.txt` a través de una ejecución Lua de `dofile`; el contenido produjo un error de análisis que reveló el valor de la flag. Después, las credenciales de `enterprise-security` permitieron escribir en `Enterprise-Share`. Allí se encontró un script PowerShell de limpieza que podía modificarse. Se subió GodPotato y se ajustó el script para intentar leer `system.txt` con el contexto SYSTEM. El alumno confirmó luego la finalización de la máquina.
+La segunda etapa aprovechó SMB. El acceso anónimo no pudo abrir Enterprise-Share, pero una cuenta válida sí permitió listar y cargar archivos. En el recurso estaba PurgeIrrelevantData_1826.ps1, cuyo contenido observado era un comando de limpieza para C:\Users\Public\Documents\. Se subió GodPotato-NET4.exe y se reemplazó el PS1 con una versión que intentaba leer system.txt desde el escritorio de Administrator y guardar el resultado en el recurso compartido.
 
-## Reconocimiento
+La primera descarga de system.txt devolvió NT_STATUS_OBJECT_NAME_NOT_FOUND. Esa salida solo indica que el archivo no estaba disponible en el recurso en ese instante. El alumno confirmó después que completó la sala, pero el registro compartido no contiene la salida final que permita verificar aquí el contenido o la flag de system.txt. Por eso el cierre se atribuye expresamente a su confirmación.
 
-En las enumeraciones de la misma sala se reportaron estos servicios TCP:
+## Información técnica
 
-| Puerto | Servicio identificado | Lectura práctica |
-|---:|---|---|
-| 53 | Simple DNS Plus | DNS del entorno Windows |
-| 135 | MSRPC | RPC de Windows |
-| 139 | NetBIOS-SSN | SMB/NetBIOS heredado |
-| 445 | SMB | Compartición de archivos |
-| 464 | kpasswd5 | Cambio de contraseña Kerberos |
-| 6379 | Redis 2.8.2402 | Servicio anómalo y útil para la ruta inicial |
-| 9389 | .NET Message Framing / ADWS | Servicio asociado a Active Directory |
+| Elemento | Resultado observado |
+|---|---|
+| IP de reconocimiento | 10.66.187.4 |
+| Redis verificado después | 10.66.130.10 — PING devolvió PONG |
+| IP final de SMB | 10.67.147.147 — Enterprise-Share respondió |
+| Puertos dirigidos | 53, 135, 139, 445, 464, 6379 y 9389 en un objetivo anterior de la sesión |
+| Servicio de interés | Redis 2.8.2402 / TCP 6379 |
+| Recurso SMB | Enterprise-Share |
+| Cuenta SMB | enterprise-security; contraseña omitida |
+| Script observado | PurgeIrrelevantData_1826.ps1 |
+| Herramienta de escalada preparada | GodPotato-NET4.exe |
+| Validación final | Finalización informada por el alumno; salida de system.txt no transcrita |
 
-La IP cambió durante la sesión. Las enumeraciones iniciales se hicieron contra IP anteriores; `10.67.147.147` fue la IP final compartida por el alumno y usada para acceder a `Enterprise-Share`.
+## Reconocimiento de red
 
-## Explotación y escalada
+El escaneo de los 100 puertos comunes contra 10.66.187.4 tardó 27.42 segundos. Encontró 53/tcp, 135/tcp, 139/tcp y 445/tcp abiertos; 96 puertos aparecieron filtrados. Un escaneo dirigido de siete puertos tardó 18.19 segundos e identificó además 464/tcp, 6379/tcp y 9389/tcp. Redis se identificó como versión 2.8.2402.
 
-1. **Redis:** `PING` devolvió `PONG`, confirmando que el servicio respondía.
-2. **Lectura de la flag de usuario:** `EVAL` con `dofile` intentó interpretar `user.txt` como Lua. El error `malformed number near ...` mostró el valor hexadecimal que formaba la flag.
-3. **SMB:** el acceso anónimo no permitió abrir `Enterprise-Share`. Con el usuario de laboratorio `enterprise-security` se listó el archivo `PurgeIrrelevantData_1826.ps1` y se verificó que el recurso aceptaba cargas.
-4. **Tarea PowerShell:** el script existente eliminaba archivos de `C:\Users\Public\Documents\`. Se reemplazó con una versión que invocaba GodPotato y redirigía la lectura de `C:\Users\Administrator\Desktop\system.txt` a `C:\Enterprise-Share\system.txt`.
-5. **SYSTEM:** el usuario confirmó después que completó la máquina. En el registro de esta conversación no aparece el último contenido de `system.txt`, por lo que la bandera no se transcribe.
+El escaneo de todos los puertos contra una IP anterior tardó 132.21 segundos. El registro compartido contiene la duración, pero no una tabla de resultados, así que no se usa como prueba de que no hubiera otros puertos. Tras cambiar la IP a 10.67.147.147 se comprobó SMB y se accedió a Enterprise-Share, pero no se compartió un escaneo Nmap nuevo contra esa última dirección.
 
-## Hallazgos principales
+## Cadena observada
 
-- Redis 2.8.2402 estaba accesible sin autenticación para las consultas que se probaron.
-- `Enterprise-Share` permitía escribir con una cuenta válida.
-- El script de limpieza en la carpeta compartida era modificable.
-- GodPotato fue utilizado para la etapa final de elevación a SYSTEM.
+1. **Redis disponible.** PING devolvió PONG. INFO keyspace y SCAN no mostraron claves útiles en las salidas compartidas.
+2. **Prueba de Lua.** EVAL con return 1+1 devolvió el entero 2, confirmando que el servidor aceptaba la ejecución de expresiones Lua.
+3. **Lectura de user.txt.** dofile abrió el archivo e intentó analizarlo como código Lua. El error malformed number incluyó el valor hexadecimal que componía la flag. No se publica el valor.
+4. **Límite de acceso a system.txt.** La misma técnica contra el archivo de Administrator devolvió Permission denied. El intento de io.popen falló porque el sandbox no exponía la variable global io.
+5. **SMB con credencial válida.** La sesión anónima recibió NT_STATUS_ACCESS_DENIED al abrir Enterprise-Share. Con enterprise-security se listó el recurso y el PS1 de limpieza.
+6. **Escritura en el recurso.** Se descargó el PS1, se subió GodPotato-NET4.exe y luego se cargó un PS1 preparado para ejecutar GodPotato y redirigir system.txt a C:\Enterprise-Share\system.txt.
+7. **Cierre reportado.** La primera lectura remota del archivo de salida falló porque todavía no existía. El alumno confirmó después que la sala estaba completada; no quedó guardada la salida final.
 
-## Aprendizajes
+## Evidencia técnica conservada
 
-- `PING` prueba conectividad y respuesta, pero no enumera claves; para eso se consultó `INFO keyspace` y `--scan`.
-- `dofile` evalúa el archivo como código Lua. Un error de sintaxis puede revelar parte de un archivo de texto, pero `io.popen` no estuvo disponible por el sandbox Lua.
-- `NT_STATUS_OBJECT_NAME_NOT_FOUND` al descargar `system.txt` significaba que aún no existía ese archivo en el recurso compartido en ese instante; no demostraba que la carga del ejecutable hubiera fallado.
-- Un cambio de IP en el laboratorio exige actualizar el objetivo en los comandos; no implica que debamos repetir todo el reconocimiento sin comprobar primero los servicios relevantes.
+### Redis
 
-## Recomendaciones defensivas
+~~~text
+PING
+PONG
 
-- Restringir Redis a interfaces confiables, habilitar autenticación y actualizarlo.
-- Quitar permisos de escritura al recurso compartido para usuarios que no administren la tarea.
-- Guardar scripts programados en una ubicación protegida y controlar su integridad.
-- Revisar qué cuentas tienen `SeImpersonatePrivilege` y reducir privilegios innecesarios.
-- Registrar cambios en scripts y ejecuciones de herramientas de elevación.
+EVAL return 1+1
+(integer) 2
+~~~
 
-## Evidencia
+Al ejecutar dofile sobre user.txt, Redis devolvió un error de análisis Lua que contenía el valor hexadecimal del archivo. Al ejecutar dofile sobre system.txt, devolvió Permission denied. Esto diferencia la lectura alcanzable de la cuenta de servicio Redis de la lectura del archivo de Administrator.
 
-La ficha recoge salidas de terminal compartidas durante la sesión. No se adjuntó una captura de la validación final de TryHackMe; el cierre se registra según la confirmación del alumno. No se incluyen contraseñas ni valores de flags.
+### SMB y script
+
+La conexión anónima a Enterprise-Share fue rechazada. Con la cuenta válida se listó PurgeIrrelevantData_1826.ps1, de 69 bytes. Su contenido observado fue:
+
+~~~powershell
+rm -Force C:\Users\Public\Documents\* -ErrorAction SilentlyContinue
+~~~
+
+La carga de GodPotato y del PS1 modificado fue confirmada por smbclient. El contenido configurado para el script buscaba leer C:\Users\Administrator\Desktop\system.txt y guardar la salida en el recurso.
+
+## Pruebas que no funcionaron y qué enseñaron
+
+- **CONFIG SET dir hacia la ruta UNC:** Redis devolvió Changing directory: No such file or directory. La ruta introducida no fue aceptada como directorio válido por el proceso remoto; la causa concreta no se aisló.
+- **Lectura directa de system.txt desde Redis:** Permission denied indicó que el contexto del servicio no podía leer el archivo de Administrator.
+- **io.popen en Lua:** el error de variable global inexistente confirmó que el sandbox restringía la interfaz de sistema.
+- **Responder:** el programa no pudo enlazar TCP/53. La salida compartida no contiene una captura de hash, así que Responder no se presenta como fuente de la credencial.
+- **Primera descarga de system.txt:** NT_STATUS_OBJECT_NAME_NOT_FOUND significa que el archivo no existía todavía en el recurso en ese momento; no confirma ni descarta por sí solo la ejecución posterior.
+
+## Impacto
+
+La combinación de una cuenta válida con permiso de escritura en Enterprise-Share y un script PowerShell asociado al flujo de limpieza permitió preparar una ruta de ejecución con privilegios superiores. En un entorno real, un script privilegiado que pueda modificarse desde un recurso compartido crea una frontera de confianza insegura. Redis expuesto también amplió la superficie y permitió leer archivos accesibles al contexto del servicio.
+
+## Recomendaciones
+
+1. Restringir Redis a las interfaces y redes que realmente lo necesiten, habilitar autenticación y actualizar la versión.
+2. Aplicar ACL mínimas a los recursos SMB y retirar escritura a usuarios que no administren los scripts.
+3. Guardar tareas y scripts privilegiados en directorios locales con permisos de modificación limitados.
+4. Firmar scripts PowerShell o verificar su integridad antes de ejecutarlos.
+5. Revisar la concesión de SeImpersonatePrivilege y otros privilegios de suplantación en cuentas de servicio.
+6. Auditar quién modifica archivos en recursos compartidos y quién ejecuta esos archivos después.
+7. Separar permisos de lectura, escritura y ejecución en los recursos que usan tareas automatizadas.
+
+## Evidencia y límites
+
+La sala se marca como completada según la confirmación del alumno. El historial aquí disponible conserva los comandos de preparación y los errores intermedios, pero no la última descarga satisfactoria de system.txt ni su contenido. No se inventa una salida de whoami /all ni un valor de flag que no esté en el registro. No hay constancia compartida de limpieza de los archivos subidos al terminar.
 
 ---
 
-**FANTASMA — PentestLab-ES**  
-Práctica autorizada en TryHackMe. Uso educativo.
+**FANTASMA — Pentesting & Red Team**  
+LAB-027 | VulnNet: Active | TryHackMe
